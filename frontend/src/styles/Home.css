@@ -1,0 +1,164 @@
+.home-container {
+  padding-bottom: 2rem;
+}
+
+.section {
+  margin-bottom: 2.5rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.section-header h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Trending Grid */
+.trending-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+}
+
+.trending-card {
+  background-color: var(--bg-card);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.trending-card:hover {
+  transform: translateY(-4px);
+}
+
+.trending-image {
+  aspect-ratio: 1;
+  background-color: var(--bg-secondary);
+}
+
+.trending-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trending-info {
+  padding: 0.75rem;
+}
+
+.trending-info h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trending-info p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Main Content Grid */
+.main-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .main-content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Feed Tabs */
+.feed-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--bg-secondary);
+  padding-bottom: 0.5rem;
+}
+
+.tab {
+  padding: 0.5rem 1rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+}
+
+.tab:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+}
+
+.tab.active {
+  color: var(--accent-primary);
+  background-color: rgba(139, 92, 246, 0.1);
+}
+
+/* Sidebar */
+.sidebar-section {
+  background-color: var(--bg-card);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+
+.news-list {
+  list-style: none;
+}
+
+.news-item {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--bg-secondary);
+}
+
+.news-item:last-child {
+  border-bottom: none;
+}
+
+.news-title {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+  cursor: pointer;
+}
+
+.news-title:hover {
+  color: var(--accent-primary);
+}
+
+.news-date {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/**
+ * EXPLICACIÓN DE ESTILOS DE HOME:
+ * * 1. ESTRUCTURA Y SECCIONES:
+ * - .section-header: Organiza los títulos con un rango de espaciado (gap) de 0.75rem.
+ * - .main-content-grid: Usa un rango de columnas fijo (1fr 300px) para separar el contenido de la barra lateral.
+ * * 2. CONTROL DE RANGOS DE RESPONSIVIDAD:
+ * - @media (max-width: 768px): Este es el límite (rango) donde la pantalla cambia. Si la pantalla es más pequeña que 768px, 
+ * la barra lateral se mueve debajo del contenido principal (.main-content-grid pasa a 1fr).
+ * * 3. CUADRÍCULA DE TENDENCIAS (.trending-grid):
+ * - El rango minmax(180px, 1fr) controla que las tarjetas nunca sean más pequeñas de 180px. Si no caben, saltan a la siguiente fila.
+ * * 4. EFECTOS VISUALES:
+ * - .trending-card:hover: Modifica el rango de posición (translateY(-4px)) para que la tarjeta "flote" al pasar el ratón.
+ * - .trending-info h4: Controla el rango de texto visible; si el nombre es muy largo, se corta con puntos suspensivos (ellipsis).
+ */

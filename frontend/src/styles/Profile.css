@@ -1,0 +1,28 @@
+.profile-page {
+  padding: 20px;
+  color: white;
+}
+
+.profile {
+  text-align: center;
+}
+
+.avatar {
+  width: 120px;
+  border-radius: 50%;
+}
+
+.bio {
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.stats div {
+  text-align: center;
+}

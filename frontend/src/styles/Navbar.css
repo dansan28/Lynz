@@ -1,0 +1,80 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background-color: #0a0a0a;
+  border-bottom: 1px solid #222;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-content-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 1.5rem;
+}
+
+/* DISTRIBUCIÓN DE GRUPOS */
+.nav-group-left { display: flex; align-items: center; gap: 1rem; flex: 0 0 auto; }
+.nav-group-center { display: flex; justify-content: center; flex: 1; }
+.nav-group-right { display: flex; justify-content: flex-end; flex: 0 0 auto; }
+
+.menu-toggle-btn { background: none; border: none; color: white; cursor: pointer; padding: 5px; }
+.logo { font-size: 1.4rem; font-weight: 800; color: #a855f7; text-decoration: none; }
+
+/* BUSCADOR */
+.search-bar-container {
+  display: flex;
+  align-items: center;
+  background: #1a1a1a;
+  border-radius: 8px;
+  padding: 5px 12px;
+  width: 250px;
+  border: 1px solid #333;
+}
+.search-input-field { background: none; border: none; color: white; outline: none; margin-left: 8px; width: 100%; }
+
+/* LINKS DE LA DERECHA (Arreglo de amontonamiento) */
+.desktop-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem; /* Espacio entre botones */
+}
+
+.nav-link-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.85rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap; /* Evita que el texto se rompa */
+}
+
+.nav-link-item:hover { color: #a855f7; }
+
+/* SIDEBAR DRAWER */
+.sidebar-drawer {
+  position: fixed;
+  top: 0;
+  left: -280px;
+  width: 280px;
+  height: 100vh;
+  background: #0f0f0f;
+  z-index: 2000;
+  transition: 0.3s ease;
+  padding: 20px;
+  border-right: 1px solid #333;
+}
+.sidebar-drawer.open { left: 0; }
+.sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.sidebar-link { display: flex; align-items: center; gap: 15px; color: #ccc; text-decoration: none; padding: 12px; }
+.sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1500; }
