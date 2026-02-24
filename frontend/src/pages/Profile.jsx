@@ -1,6 +1,19 @@
+import { useAuth } from '../hooks/useAuth';
 import "../styles/profile.css";
 
 function Profile() {
+  const { user } = useAuth();
+
+  if (!user) {
+    return (
+      <div className="profile-page">
+        <section className="profile">
+          <p>Debes iniciar sesión para ver tu perfil</p>
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className="profile-page">
       <section className="profile">
@@ -10,22 +23,22 @@ function Profile() {
           className="avatar"
         />
 
-        <h2>@cerotechs</h2>
+        <h2>@{user.username || user.email}</h2>
         <p className="bio">
-          Tainy no te conoce.
+          {user.bio || "Sin biografía"}
         </p>
 
         <div className="stats">
           <div>
-            <strong>12</strong>
+            <strong>{user.reviewCount || 0}</strong>
             <span> Reviews</span>
           </div>
           <div>
-            <strong>240</strong>
+            <strong>{user.likeCount || 0}</strong>
             <span> Likes</span>
           </div>
           <div>
-            <strong>Maio empresario</strong>
+            <strong>{user.favoriteArtist || 'N/A'}</strong>
             <span> Fav</span>
           </div>
         </div>

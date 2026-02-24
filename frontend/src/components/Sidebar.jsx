@@ -16,7 +16,7 @@ const Navbar = () => {
             <button className="menu-toggle-btn" onClick={() => setIsSidebarOpen(true)}>
               <Menu size={24} />
             </button>
-            <Link to="/" className="logo">Musicahh</Link>
+            <Link to="/" className="logo">Lynz</Link>
           </div>
 
           {/* CENTRO: Buscador (Se mantiene limpio) */}
@@ -63,7 +63,7 @@ const Navbar = () => {
       {/* SIDEBAR INTEGRADO (Para que no dé errores de archivo) */}
       <aside className={`sidebar-drawer ${isSidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
-          <span className="logo">Musicahh</span>
+          <span className="logo">Lynz</span>
           <button className="close-menu" onClick={() => setIsSidebarOpen(false)}>
             <X size={24} />
           </button>
@@ -72,8 +72,11 @@ const Navbar = () => {
           <Link to="/" className="sidebar-link" onClick={() => setIsSidebarOpen(false)}>
             <Home size={20} /> Inicio
           </Link>
-          <Link to="/explore" className="sidebar-link" onClick={() => setIsSidebarOpen(false)}>
-            <Compass size={20} /> Explorar
+          <Link to="/recommendations" className="sidebar-link" onClick={() => setIsSidebarOpen(false)}>
+            <Music size={20} /> Recomendaciones
+          </Link>
+          <Link to="/tops" className="sidebar-link" onClick={() => setIsSidebarOpen(false)}>
+            <Trophy size={20} /> Tops
           </Link>
         </div>
       </aside>

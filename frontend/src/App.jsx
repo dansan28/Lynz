@@ -1,28 +1,47 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import { useAuth } from './hooks/useAuth';
 
 import Home from './pages/Home';
 import Profile from './pages/profile';
 import Moderators from './pages/Moderators';
 
-function App() {
-  const user = { role: 'moderator' }; // Example user object, replace with actual auth logic
+function ProtectedRoute({ element }) {
+  const { user, loading } = useAuth();
 
+  if (loading) return <div style={{ padding: '100px', textAlign: 'center' }}>Cargando...</div>;
+  
+  if (!user) {
+    return <div style={{ padding: '100px', textAlign: 'center' }}>
+      Inicia sesión para acceder a esta página
+    </div>;
+  }
+
+  return element;
+}
+
+function ModeratorRoute({ element }) {
+  const { user, loading } = useAuth();
+
+  if (loading) return <div style={{ padding: '100px', textAlign: 'center' }}>Cargando...</div>;
+  
+  if (!user || user.role !== 'moderator') {
+    return <div style={{ padding: '100px', textAlign: 'center' }}>
+      Solo los moderadores pueden acceder a esta página
+    </div>;
+  }
+
+  return element;
+}
+
+function AppContent() {
   return (
     <Router>
       <Routes>
         <Route path="/" element={<Home />} />
-        
-        <Route
-          path="/login"
-          element={
-            <div style={{ padding: '100px', textAlign: 'center' }}>
-              Login Page (Coming Soon)
-            </div>
-          }
-        />
-
-        <Route path="/profile" element={<Profile />} />
+        <Route path="/profile" element={<ProtectedRoute element={<Profile />} />} />
+        <Route path="/moderators" element={<ModeratorRoute element={<Moderators />} />} />
 
         <Route
           path="/recommendations"
@@ -41,12 +60,16 @@ function App() {
             </div>
           }
         />
-
-        {user.role === 'moderator' && (
-          <Route path="/moderators" element={<Moderators />} />
-        )}
       </Routes>
     </Router>
+  );
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   );
 }
 

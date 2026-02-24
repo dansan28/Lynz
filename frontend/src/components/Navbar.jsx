@@ -1,21 +1,25 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-// Asegúrate de que lucide-react esté instalado (npm install lucide-react)
-import { Search, Mail, User, LogIn, Bell, Menu, Music, Trophy } from 'lucide-react';
+import { Search, Mail, User, LogIn, Bell, Menu, Music, Trophy, LogOut } from 'lucide-react';
+import { useAuth } from '../hooks/useAuth';
 import '../styles/Navbar.css';
-
-// --- INTENTO DE IMPORTACIÓN ---
-// Si estos archivos fallan, React pondrá la pantalla en blanco.
-// Si no tienes el archivo Sidebar.jsx en la carpeta components, cámbialo.
-import Sidebar from './Sidebar'; 
-
-// He comentado estos dos por si acaso el error está ahí. 
-// Pruébalo así primero, y si funciona, descoméntalos uno por uno.
-// import LoginModal from './LoginModal';
-// import RegisterModal from './RegisterModal';
+import Sidebar from './Sidebar';
+import LoginModal from './LoginModal';
+import RegisterModal from './RegisterModal';
 
 const Navbar = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [registerOpen, setRegisterOpen] = useState(false);
+  const { user, logout } = useAuth();
+
+  const handleLoginClick = () => {
+    setLoginOpen(true);
+  };
+
+  const handleLogout = async () => {
+    await logout();
+  };
 
   return (
     <>
@@ -30,7 +34,7 @@ const Navbar = () => {
             >
               <Menu size={24} />
             </button>
-            <Link to="/" className="logo">Musicahh</Link>
+            <Link to="/" className="logo">Lynz</Link>
           </div>
 
           {/* CENTRO: Buscador */}
@@ -41,18 +45,37 @@ const Navbar = () => {
             </div>
           </div>
 
-          {/* DERECHA: Navegación pegada al borde */}
           <div className="nav-group-right">
             <div className="desktop-links">
-              <button className="nav-link-item">
-                <LogIn size={18} />
-                <span>Iniciar Sesión</span>
-              </button>
-              
-              <Link to="/profile" className="nav-link-item">
-                <User size={18} />
-                <span>Mi Perfil</span>
-              </Link>
+              {!user ? (
+                <>
+                  <button 
+                    className="nav-link-item"
+                    onClick={handleLoginClick}
+                  >
+                    <LogIn size={18} />
+                    <span>Iniciar Sesión</span>
+                  </button>
+                </>
+              ) : (
+                <>
+                  <span style={{ color: '#fff', marginRight: '15px' }}>
+                    Hola, {user.username || user.email}
+                  </span>
+                  <Link to="/profile" className="nav-link-item">
+                    <User size={18} />
+                    <span>Mi Perfil</span>
+                  </Link>
+
+                  <button 
+                    className="nav-link-item"
+                    onClick={handleLogout}
+                  >
+                    <LogOut size={18} />
+                    <span>Cerrar Sesión</span>
+                  </button>
+                </>
+              )}
 
               <Link to="/recommendations" className="nav-link-item">
                 <Music size={18} />
@@ -66,19 +89,37 @@ const Navbar = () => {
 
               <button className="icon-btn-only"><Mail size={20} /></button>
 
-              <Link to="/admin" className="nav-link-item mod-panel">
-                <span>Panel de Moderadores</span>
-              </Link>
+              {user && user.role === 'moderator' && (
+                <Link to="/moderators" className="nav-link-item mod-panel">
+                  <span>Panel de Moderadores</span>
+                </Link>
+              )}
             </div>
           </div>
 
         </div>
       </nav>
 
-      {/* Solo renderiza el Sidebar si existe */}
       {Sidebar && <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />}
-      
       {isSidebarOpen && <div className="sidebar-overlay-blur" onClick={() => setIsSidebarOpen(false)}></div>}
+      
+      <LoginModal 
+        isOpen={loginOpen} 
+        onClose={() => setLoginOpen(false)}
+        onOpenRegister={() => {
+          setLoginOpen(false);
+          setRegisterOpen(true);
+        }}
+      />
+      
+      <RegisterModal 
+        isOpen={registerOpen} 
+        onClose={() => setRegisterOpen(false)}
+        onOpenLogin={() => {
+          setRegisterOpen(false);
+          setLoginOpen(true);
+        }}
+      />
     </>
   );
 };
